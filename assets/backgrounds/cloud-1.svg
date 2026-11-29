@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 120" fill="none">
+  <defs>
+    <linearGradient id="cloudFill1" x1="0.2" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#FFFDF8" stop-opacity="0.95"/>
+      <stop offset="68%" stop-color="#FDF6EA" stop-opacity="0.88"/>
+      <stop offset="100%" stop-color="#F6E5D4" stop-opacity="0.78"/>
+    </linearGradient>
+    <filter id="cloudSoft" x="-12%" y="-15%" width="124%" height="130%">
+      <feGaussianBlur stdDeviation="2.2"/>
+    </filter>
+  </defs>
+  <g filter="url(#cloudSoft)">
+    <path d="M46 92 C24 92 14 78 24 64 C28 58 38 56 46 57 C52 38 74 26 98 31 C112 16 144 12 166 26 C186 18 214 25 224 44 C244 40 268 48 274 64 C292 66 302 80 290 90 C284 95 270 96 254 96 L58 96 C52 96 49 93 46 92 Z"
+          fill="url(#cloudFill1)"/>
+    <path d="M68 88 C92 78 134 76 174 82 C208 86 244 84 268 89" stroke="#EED6C1" stroke-width="5" stroke-linecap="round" opacity="0.38"/>
+  </g>
+</svg>

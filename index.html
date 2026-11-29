@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A Little World for Araya</title>
+  <meta name="description" content="A Little World for Araya — an interactive illustrated storybook and peaceful countryside made with love.">
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+
+  <!-- Storybook & Handwritten Typography (graceful serif fallbacks included in CSS) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="phase-storybook">
+
+  <!-- Subtle Cold-Press Paper Texture Overlay Across the Entire Universe -->
+  <div class="global-paper-grain" aria-hidden="true"></div>
+
+  <!-- ======================================================================
+       SUBTLE GLOBAL CONTROLS (Unobtrusive corner controls — never a navbar)
+       ====================================================================== -->
+  <header class="world-hud" role="banner">
+    <div class="hud-left">
+      <button id="btn-back-meadow" class="hud-pill hud-back hidden" type="button" aria-label="Return to the countryside meadow">
+        <svg class="hud-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M19 12H5M11 6l-6 6 6 6"/>
+        </svg>
+        <span id="back-meadow-label">Back to the Meadow</span>
+      </button>
+      <span id="meadow-title-mark" class="meadow-watermark hidden" aria-hidden="true">A Little World for Araya</span>
+    </div>
+
+    <div class="hud-right">
+      <!-- Discreet Skip Intro (visible only during storybook opening) -->
+      <button id="btn-skip-intro" class="hud-pill hud-skip" type="button" aria-label="Skip storybook introduction and enter the meadow">
+        Skip Intro
+      </button>
+
+      <!-- Quick Music Status Pill (appears once in the meadow) -->
+      <button id="btn-hud-music" class="hud-icon-btn hidden" type="button" aria-label="Open Our Little Playlist" title="Our Little Playlist">
+        <svg class="hud-icon music-disc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+          <circle cx="12" cy="12" r="9"/>
+          <circle cx="12" cy="12" r="2.8"/>
+          <path d="M12 6a6 6 0 0 1 6 6" stroke-linecap="round"/>
+        </svg>
+      </button>
+
+      <!-- Sound Effects Toggle -->
+      <button id="btn-sound-toggle" class="hud-icon-btn" type="button" aria-pressed="true" aria-label="Toggle gentle sound effects" title="Sound effects">
+        <svg id="icon-sound-on" class="hud-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M11 5L6 9H3v6h3l5 4V5z"/>
+          <path d="M15.5 8.5a5 5 0 0 1 0 7"/>
+          <path d="M18.5 5.8a8.5 8.5 0 0 1 0 12.4"/>
+        </svg>
+        <svg id="icon-sound-off" class="hud-icon hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M11 5L6 9H3v6h3l5 4V5z"/>
+          <path d="M22 9l-6 6M16 9l6 6"/>
+        </svg>
+      </button>
+
+      <!-- Subtle Settings Toggle -->
+      <div class="hud-settings-wrap">
+        <button id="btn-settings-toggle" class="hud-icon-btn" type="button" aria-expanded="false" aria-controls="settings-popover" aria-label="World settings" title="Settings">
+          <svg class="hud-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+        </button>
+
+        <div id="settings-popover" class="settings-popover hidden" role="dialog" aria-label="Experience settings">
+          <p class="settings-heading">Little World Settings</p>
+          <label class="settings-row">
+            <span>Gentle Sound Effects</span>
+            <input type="checkbox" id="setting-sound" checked>
+          </label>
+          <label class="settings-row">
+            <span>Soft Motion (Reduced)</span>
+            <input type="checkbox" id="setting-reduced-motion">
+          </label>
+          <label class="settings-row">
+            <span>Hint Interactive Spots</span>
+            <input type="checkbox" id="setting-hints">
+          </label>
+          <div class="settings-divider"></div>
+          <button id="btn-revisit-book" class="settings-action-btn" type="button">
+            Re-read the Storybook
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ======================================================================
+       ACT I — THE INTERACTIVE STORYBOOK (Scenes 1, 2, 3)
+       ====================================================================== -->
+  <section id="storybook-stage" class="storybook-stage" aria-label="Interactive Storybook Opening">
+    <!-- Warm dappled morning sunlight & subtle floating dust particles -->
+    <div class="table-sunlight" aria-hidden="true"></div>
+    <canvas id="dust-canvas" class="dust-canvas" aria-hidden="true"></canvas>
+
+    <div class="book-arena">
+      <!-- 3D Physical Hardcover Storybook -->
+      <div class="book-perspective" id="book-perspective">
+        <div class="storybook" id="storybook" data-spread="0" data-state="closed" role="region" aria-label="A Little Story for You storybook">
+          <!-- Warm cast shadow on the desk beneath the book -->
+          <div class="book-desk-shadow" aria-hidden="true"></div>
+
+          <!-- Back hardcover & stacked ivory page edges -->
+          <div class="book-back-cover" aria-hidden="true"></div>
+          <div class="book-page-stack" aria-hidden="true"></div>
+
+          <!-- Golden light portal revealed beneath the final turned page -->
+          <div class="book-portal-base" aria-hidden="true">
+            <div class="portal-glow-core"></div>
+          </div>
+
+          <!-- Leaves 0..5 are hydrated cleanly from data/content.js by script.js -->
+          <div id="storybook-leaves" class="storybook-leaves"></div>
+        </div>
+      </div>
+
+      <!-- Adaptive Mobile Single-Page 3D Reader (shown cleanly on narrow screens) -->
+      <div id="mobile-storybook" class="mobile-storybook" aria-live="polite"></div>
+
+      <!-- Prompt below Closed Book -->
+      <div id="book-closed-prompt" class="book-closed-prompt">
+        <button id="btn-open-book" class="open-book-trigger" type="button">
+          <span id="open-book-text">Open the book</span>
+          <span class="open-book-underline" aria-hidden="true"></span>
+        </button>
+      </div>
+
+      <!-- Tactile Page Navigation Bar (visible once book is open) -->
+      <nav id="book-controls" class="book-controls hidden" aria-label="Storybook page controls">
+        <button id="btn-prev-page" class="book-nav-btn" type="button" aria-label="Turn to previous page">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+          <span>Previous</span>
+        </button>
+
+        <div id="book-chapter-dots" class="book-chapter-dots" role="tablist" aria-label="Chapters"></div>
+
+        <button id="btn-next-page" class="book-nav-btn" type="button" aria-label="Turn to next page">
+          <span>Next Page</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+        </button>
+      </nav>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       ACT II — CINEMATIC TRANSITION PORTAL (Scene 4: Book → Countryside)
+       ====================================================================== -->
+  <div id="transition-portal" class="transition-portal hidden" aria-hidden="true">
+    <div class="portal-warm-bloom"></div>
+    <div class="portal-sky-wash"></div>
+    <div id="portal-petals" class="portal-petals"></div>
+  </div>
+
+  <!-- ======================================================================
+       ACT III — MAIN HOMEPAGE: THE ILLUSTRATED COUNTRYSIDE
+       Layered hand-painted environment with physically integrated objects.
+       STRICTLY NO water, rivers, lakes, or ponds.
+       ====================================================================== -->
+  <main id="countryside-world" class="countryside-world hidden" aria-label="Illustrated Countryside Homepage">
+    <div id="meadow-viewport" class="meadow-viewport">
+      <div id="meadow-canvas" class="meadow-canvas">
+
+        <!-- Layer 1: Hand-painted Watercolor Sky -->
+        <div class="scene-layer layer-sky" data-depth="0.12" aria-hidden="true">
+          <img src="assets/backgrounds/sky.jpg" alt="" class="layer-fill-img" draggable="false">
+          <div class="meadow-sun-glow"></div>
+          <div class="meadow-sunbeams"></div>
+        </div>
+
+        <!-- Layer 2: Soft Drifting Watercolor Clouds -->
+        <div class="scene-layer layer-clouds" data-depth="0.28" aria-hidden="true">
+          <img src="assets/backgrounds/cloud-1.svg" alt="" class="meadow-cloud cloud-a" draggable="false">
+          <img src="assets/backgrounds/cloud-2.svg" alt="" class="meadow-cloud cloud-b" draggable="false">
+          <img src="assets/backgrounds/cloud-1.svg" alt="" class="meadow-cloud cloud-c" draggable="false">
+        </div>
+
+        <!-- Layer 3: Distant Rolling Green Hills -->
+        <div class="scene-layer layer-hills-distant" data-depth="0.42" aria-hidden="true">
+          <img src="assets/backgrounds/hills-distant.png" alt="" class="layer-fill-img" draggable="false">
+        </div>
+
+        <!-- Layer 4: FEATURE 1 — Paper Airplane floating in the sky (Apology Letter) -->
+        <div class="scene-layer layer-sky-objects" data-depth="0.58">
+          <button id="obj-paper-airplane" class="meadow-object obj-paper-airplane" type="button" aria-label="Paper airplane in the sky — Open the Apology Letter">
+            <svg class="airplane-trail" viewBox="0 0 180 60" fill="none" aria-hidden="true">
+              <path d="M4 44 C42 54 96 22 162 24" stroke="#FFFDF6" stroke-width="1.6" stroke-dasharray="4 6" stroke-linecap="round" opacity="0.72"/>
+            </svg>
+            <img src="assets/objects/paper-airplane.svg" alt="" class="airplane-sprite" draggable="false">
+            <span class="object-whisper">A Letter for You</span>
+          </button>
+        </div>
+
+        <!-- Layer 5: Foreground Wildflower Meadow Hillside -->
+        <div class="scene-layer layer-hills-foreground" data-depth="0.78" aria-hidden="true">
+          <img src="assets/backgrounds/hills-foreground.png" alt="" class="layer-fill-img" draggable="false">
+        </div>
+
+        <!-- Layer 6: Large Sunlit Apple Tree + 6 Individual Swinging/Falling Apples -->
+        <div class="scene-layer layer-tree" data-depth="0.96">
+          <div class="apple-tree-group" id="apple-tree-group">
+            <div class="tree-ground-shadow" aria-hidden="true"></div>
+            <img src="assets/illustrations/apple-tree.png" alt="A sunlit countryside apple tree" class="apple-tree-img" draggable="false">
+            <!-- 6 individual clickable apples placed cleanly in script.js -->
+            <div id="tree-apples-container" class="tree-apples-container"></div>
+          </div>
+        </div>
+
+        <!-- Layer 7: Rustic Meadow Wooden Signpost (Environmental Discovery) -->
+        <div class="scene-layer layer-signpost" data-depth="1.05">
+          <button id="obj-meadow-signpost" class="meadow-object obj-meadow-signpost" type="button" aria-label="Wooden meadow signpost — Read a small guide note">
+            <span class="object-ground-shadow shadow-signpost" aria-hidden="true"></span>
+            <img src="assets/objects/meadow-signpost.svg" alt="" class="object-sprite" draggable="false">
+            <span class="object-whisper">Meadow Guide</span>
+          </button>
+        </div>
+
+        <!-- Layer 8: Picnic Blanket, Two People & Integrated Interactive Objects -->
+        <div class="scene-layer layer-picnic" data-depth="1.12">
+          <div class="picnic-zone">
+            <!-- Picnic Blanket & Couple -->
+            <div class="picnic-couple-wrap" aria-hidden="true">
+              <div class="picnic-ground-shadow"></div>
+              <img src="assets/illustrations/picnic-couple.png" alt="Two people enjoying a peaceful picnic together" class="picnic-couple-img" draggable="false">
+            </div>
+
+            <!-- FEATURE 2 — Playful Wooden Face Sign (Punch My Face) -->
+            <button id="obj-punch-sign" class="meadow-object obj-punch-sign" type="button" aria-label="Playful wooden face sign — Open the Punch My Face mini-game">
+              <span class="object-ground-shadow shadow-punch" aria-hidden="true"></span>
+              <img src="assets/objects/punch-sign.png" alt="" class="object-sprite" draggable="false">
+              <span class="object-whisper">Punch My Face</span>
+            </button>
+
+            <!-- Picnic Basket (Special Final Hidden Message) -->
+            <button id="obj-picnic-basket" class="meadow-object obj-picnic-basket" type="button" aria-label="Woven picnic basket — Reveal a special note">
+              <span class="object-ground-shadow shadow-basket" aria-hidden="true"></span>
+              <img src="assets/objects/picnic-basket.png" alt="" class="object-sprite" draggable="false">
+              <span class="object-whisper">Picnic Basket</span>
+            </button>
+
+            <!-- FEATURE 3 — Vinyl Record Sleeve on the Picnic Blanket (Our Little Playlist) -->
+            <button id="obj-vinyl-album" class="meadow-object obj-vinyl-album" type="button" aria-label="Vinyl record sleeve on the picnic blanket — Open Our Little Playlist">
+              <span class="object-ground-shadow shadow-vinyl" aria-hidden="true"></span>
+              <span class="picnic-vinyl-prop" aria-hidden="true">
+                <span class="picnic-vinyl-disc">
+                  <span class="picnic-vinyl-label"></span>
+                </span>
+                <span class="picnic-vinyl-sleeve">
+                  <img src="assets/objects/album-cover.jpg" alt="" draggable="false">
+                </span>
+                <span class="vinyl-hover-notes">♪</span>
+              </span>
+              <span class="object-whisper">Our Little Playlist</span>
+            </button>
+
+            <!-- FEATURE 4 — Illustrated Notebook on the Picnic Blanket (Your Little Diary) -->
+            <button id="obj-diary-notebook" class="meadow-object obj-diary-notebook" type="button" aria-label="Illustrated notebook on the picnic blanket — Open Your Little Diary">
+              <span class="object-ground-shadow shadow-diary" aria-hidden="true"></span>
+              <img src="assets/objects/diary-notebook.png" alt="" class="object-sprite" draggable="false">
+              <span class="object-whisper">Your Little Diary</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Layer 9: Interactive Swaying Foreground Wildflowers -->
+        <div class="scene-layer layer-foreground-flowers" data-depth="1.32">
+          <div id="interactive-flowers" class="interactive-flowers"></div>
+        </div>
+
+        <!-- Layer 10: Organic Fluttering Butterflies -->
+        <div class="scene-layer layer-butterflies" data-depth="1.44">
+          <div id="meadow-butterflies" class="meadow-butterflies"></div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Subtle mobile horizontal meadow scroll hint (shown only on narrow screens) -->
+    <div id="mobile-pan-hint" class="mobile-pan-hint hidden" aria-hidden="true">
+      <span>← Glide gently across the meadow →</span>
+    </div>
+
+    <!-- Gentle First-Arrival Whisper at Bottom of Meadow -->
+    <div id="meadow-arrival-whisper" class="meadow-arrival-whisper" role="status" aria-live="polite">
+      Explore the meadow — tap the paper airplane, the picnic, the apples, or the wildflowers.
+    </div>
+
+    <!-- Handwritten Hidden-Discovery Note Popover (Apples, Flowers, Butterflies, Signpost, Basket) -->
+    <div id="meadow-note-backdrop" class="meadow-note-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="meadow-note-title">
+      <article class="meadow-note-card">
+        <div class="meadow-note-ornament" id="meadow-note-ornament" aria-hidden="true"></div>
+        <h2 id="meadow-note-title" class="meadow-note-title"></h2>
+        <p id="meadow-note-body" class="meadow-note-body"></p>
+        <p id="meadow-note-footer" class="meadow-note-footer hidden"></p>
+        <button id="btn-close-meadow-note" class="linen-btn" type="button">Keep wandering</button>
+      </article>
+    </div>
+  </main>
+
+  <!-- ======================================================================
+       FEATURE A — APOLOGY LETTER (Connected Multi-Page Cream Stationery)
+       ====================================================================== -->
+  <section id="feature-letter" class="feature-view feature-letter hidden" aria-label="Apology Letter">
+    <div class="letter-desk-light" aria-hidden="true"></div>
+    <div class="feature-scroll-wrap letter-scroll-wrap">
+      <div class="letter-envelope-stack">
+        <!-- Connected physical stationery sheets rendered cleanly from data/content.js -->
+        <div id="letter-pages-stack" class="letter-pages-stack"></div>
+
+        <div class="letter-actions">
+          <button class="linen-btn js-return-meadow" type="button">Fold &amp; Return to the Meadow</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       FEATURE B — PUNCH MY FACE MINI-GAME
+       ====================================================================== -->
+  <section id="feature-punch" class="feature-view feature-punch hidden" aria-label="Punch My Face Mini-Game">
+    <div class="feature-scroll-wrap">
+      <div class="punch-storybook-frame">
+        <header class="punch-header">
+          <h1 id="punch-title" class="feature-heading">Punch My Face</h1>
+          <p id="punch-subtitle" class="feature-subheading"></p>
+        </header>
+
+        <div class="punch-arena">
+          <!-- Speech Bubble -->
+          <div class="punch-speech-bubble" role="status" aria-live="polite">
+            <p id="punch-message"></p>
+          </div>
+
+          <!-- Interactive Creator Character Medallion -->
+          <div class="creator-hit-stage">
+            <button id="btn-punch-target" class="creator-target-btn" type="button" aria-label="Tap to playfully punch my cartoon face">
+              <div id="creator-avatar-wrap" class="creator-avatar-wrap" data-mood="idle">
+                <!-- Hand-Inked Watercolor Multi-Expression SVG Character (Matches Chapter 2!) -->
+                <svg id="creator-svg" class="creator-svg" viewBox="0 0 320 340" fill="none" aria-hidden="true">
+                  <defs>
+                    <radialGradient id="cMedallionSky" cx="35%" cy="25%" r="75%">
+                      <stop offset="0%" stop-color="#FFF9E8"/>
+                      <stop offset="55%" stop-color="#E7F0F6"/>
+                      <stop offset="100%" stop-color="#D7E6D5"/>
+                    </radialGradient>
+                    <radialGradient id="cSkin" cx="42%" cy="35%" r="65%">
+                      <stop offset="0%" stop-color="#FCE7D5"/>
+                      <stop offset="70%" stop-color="#F5D3B8"/>
+                      <stop offset="100%" stop-color="#E7BC9B"/>
+                    </radialGradient>
+                    <linearGradient id="cHair" x1="0.2" y1="0" x2="0.8" y2="1">
+                      <stop offset="0%" stop-color="#A8805E"/>
+                      <stop offset="55%" stop-color="#8A6447"/>
+                      <stop offset="100%" stop-color="#6F4E37"/>
+                    </linearGradient>
+                    <linearGradient id="cShirt" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stop-color="#DEEAF2"/>
+                      <stop offset="60%" stop-color="#C4D8E7"/>
+                      <stop offset="100%" stop-color="#AEC7DA"/>
+                    </linearGradient>
+                    <clipPath id="medallionClip">
+                      <circle cx="160" cy="175" r="142"/>
+                    </clipPath>
+                  </defs>
+
+                  <!-- Soft painterly circular medallion -->
+                  <circle cx="160" cy="175" r="144" fill="url(#cMedallionSky)" stroke="#C8B79E" stroke-width="2" stroke-dasharray="5 4"/>
+
+                  <g clip-path="url(#medallionClip)">
+                    <!-- Distant painted meadow silhouette inside medallion -->
+                    <path d="M12 278 Q100 245 182 266 T312 264 L312 340 L12 340 Z" fill="#C6D6AD" opacity="0.65"/>
+
+                    <!-- Torso / Pale Blue Striped Linen Shirt -->
+                    <g class="char-body">
+                      <path d="M62 332 C65 270 98 242 160 242 C222 242 255 270 258 332 Z" fill="url(#cShirt)" stroke="#5E4736" stroke-width="2.4" stroke-linejoin="round"/>
+                      <path d="M98 255 L94 330 M122 246 L120 330 M146 244 L146 330 M174 244 L174 330 M198 246 L200 330 M222 255 L226 330" stroke="#96B2CA" stroke-width="1.6" opacity="0.62"/>
+                      <path d="M132 238 L160 264 L188 238" fill="#EFF5F9" stroke="#5E4736" stroke-width="2.1" stroke-linejoin="round"/>
+                      <path d="M141 214 L141 244 C148 252 172 252 179 244 L179 214 Z" fill="#ECC5A7" stroke="#5E4736" stroke-width="2.1"/>
+                    </g>
+
+                    <!-- Head Group (Animates recoil & tilt smoothly!) -->
+                    <g id="char-head-group" class="char-head-group">
+                      <!-- Ears -->
+                      <ellipse cx="86" cy="158" rx="13" ry="18" fill="#F2CEB2" stroke="#5E4736" stroke-width="2.2"/>
+                      <ellipse cx="234" cy="158" rx="13" ry="18" fill="#F2CEB2" stroke="#5E4736" stroke-width="2.2"/>
+
+                      <!-- Face Base -->
+                      <path d="M88 146 C88 94 118 70 160 70 C202 70 232 94 232 146 C232 200 202 232 160 232 C118 232 88 200 88 146 Z" fill="url(#cSkin)" stroke="#5E4736" stroke-width="2.4"/>
+
+                      <!-- Rosy Blush Cheeks (deepens playfully with punches!) -->
+                      <ellipse class="char-cheek" cx="114" cy="176" rx="17" ry="10" fill="#E68B7E"/>
+                      <ellipse class="char-cheek" cx="206" cy="176" rx="17" ry="10" fill="#E68B7E"/>
+
+                      <!-- Cute Pastel Band-Aid (appears gently after 5+ punches!) -->
+                      <g id="char-bandaid" class="char-bandaid hidden" transform="translate(184 166) rotate(-14)">
+                        <g class="char-bandaid-inner">
+                          <rect x="0" y="0" width="32" height="14" rx="6" fill="#F8E7CD" stroke="#8C6E54" stroke-width="1.4"/>
+                          <rect x="10" y="2" width="12" height="10" rx="2" fill="#FFF7EB" stroke="#B7987C" stroke-width="0.9"/>
+                          <circle cx="5" cy="5" r="0.9" fill="#B7987C"/><circle cx="5" cy="9" r="0.9" fill="#B7987C"/>
+                          <circle cx="27" cy="5" r="0.9" fill="#B7987C"/><circle cx="27" cy="9" r="0.9" fill="#B7987C"/>
+                        </g>
+                      </g>
+
+                      <!-- Nose -->
+                      <path d="M158 164 C156 170 160 173 164 171" stroke="#8C674E" stroke-width="1.8" stroke-linecap="round"/>
+
+                      <!-- EXPRESSION 1: IDLE / SHEEPISH SMILE -->
+                      <g class="expr expr-idle">
+                        <path d="M116 135 C124 130 134 130 140 134" stroke="#5E4736" stroke-width="2.3" stroke-linecap="round"/>
+                        <path d="M180 134 C186 130 196 130 204 135" stroke="#5E4736" stroke-width="2.3" stroke-linecap="round"/>
+                        <g class="char-eyes-blink">
+                          <circle cx="129" cy="154" r="6.3" fill="#4D3A2D"/>
+                          <circle cx="127" cy="152" r="2.2" fill="#FFFDF8"/>
+                          <circle cx="191" cy="154" r="6.3" fill="#4D3A2D"/>
+                          <circle cx="189" cy="152" r="2.2" fill="#FFFDF8"/>
+                        </g>
+                        <path d="M144 192 C153 200 168 200 177 191" stroke="#5E4736" stroke-width="2.4" stroke-linecap="round"/>
+                      </g>
+
+                      <!-- EXPRESSION 2: BONKED (> < scrunched funny reaction) -->
+                      <g class="expr expr-bonked">
+                        <path d="M115 130 L140 138" stroke="#5E4736" stroke-width="2.4" stroke-linecap="round"/>
+                        <path d="M205 130 L180 138" stroke="#5E4736" stroke-width="2.4" stroke-linecap="round"/>
+                        <path d="M118 147 L137 154 L118 161" stroke="#5E4736" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M202 147 L183 154 L202 161" stroke="#5E4736" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M146 196 C152 187 168 187 174 196 C168 201 152 201 146 196 Z" fill="#D98B80" stroke="#5E4736" stroke-width="2.2" stroke-linejoin="round"/>
+                        <!-- Playful sweat drop -->
+                        <path d="M218 122 C223 130 225 136 218 138 C211 136 213 130 218 122 Z" fill="#B9D7EC" stroke="#5E4736" stroke-width="1.3"/>
+                      </g>
+
+                      <!-- EXPRESSION 3: DIZZY (@_@ spiral eyes after rapid taps) -->
+                      <g class="expr expr-dizzy">
+                        <path d="M115 132 C124 128 134 132 140 136" stroke="#5E4736" stroke-width="2.2" stroke-linecap="round"/>
+                        <path d="M205 132 C196 128 186 132 180 136" stroke="#5E4736" stroke-width="2.2" stroke-linecap="round"/>
+                        <path d="M129 154 m-8 0 a8 8 0 1 0 16 0 a6 6 0 1 0 -12 0 a3.5 3.5 0 1 0 7 0" stroke="#5E4736" stroke-width="2.1" stroke-linecap="round"/>
+                        <path d="M191 154 m-8 0 a8 8 0 1 0 16 0 a6 6 0 1 0 -12 0 a3.5 3.5 0 1 0 7 0" stroke="#5E4736" stroke-width="2.1" stroke-linecap="round"/>
+                        <path d="M145 194 Q153 188 160 194 T175 194" stroke="#5E4736" stroke-width="2.4" stroke-linecap="round"/>
+                      </g>
+
+                      <!-- EXPRESSION 4: PUPPY EYES (Apologetic & adorable) -->
+                      <g class="expr expr-puppy">
+                        <path d="M114 138 C122 132 132 128 140 128" stroke="#5E4736" stroke-width="2.3" stroke-linecap="round"/>
+                        <path d="M206 138 C198 132 188 128 180 128" stroke="#5E4736" stroke-width="2.3" stroke-linecap="round"/>
+                        <circle cx="129" cy="154" r="8.8" fill="#4D3A2D"/>
+                        <circle cx="126" cy="150" r="3.4" fill="#FFFDF8"/>
+                        <circle cx="133" cy="157" r="1.5" fill="#FFFDF8"/>
+                        <circle cx="191" cy="154" r="8.8" fill="#4D3A2D"/>
+                        <circle cx="188" cy="150" r="3.4" fill="#FFFDF8"/>
+                        <circle cx="195" cy="157" r="1.5" fill="#FFFDF8"/>
+                        <path d="M147 196 C154 191 166 191 173 196" stroke="#5E4736" stroke-width="2.3" stroke-linecap="round"/>
+                      </g>
+
+                      <!-- EXPRESSION 5: LAUGHING / TRUCE -->
+                      <g class="expr expr-laugh">
+                        <path d="M116 134 C124 128 134 128 140 133" stroke="#5E4736" stroke-width="2.2" stroke-linecap="round"/>
+                        <path d="M180 133 C186 128 196 128 204 134" stroke="#5E4736" stroke-width="2.2" stroke-linecap="round"/>
+                        <path d="M118 156 C123 148 135 148 140 156" stroke="#5E4736" stroke-width="2.7" stroke-linecap="round"/>
+                        <path d="M180 156 C185 148 197 148 202 156" stroke="#5E4736" stroke-width="2.7" stroke-linecap="round"/>
+                        <path d="M142 188 C150 205 170 205 178 188 Z" fill="#E3978C" stroke="#5E4736" stroke-width="2.2" stroke-linejoin="round"/>
+                      </g>
+
+                      <!-- Chestnut Tousled Hair (Matches Chapter 2!) -->
+                      <path d="M84 150 C76 112 90 66 126 52 C142 45 170 43 196 52 C228 63 244 104 236 150 C231 124 224 106 210 98 C206 112 194 119 184 122 C188 108 182 96 168 92 C164 110 148 122 132 126 C138 112 136 100 124 96 C108 106 94 124 84 150 Z" fill="url(#cHair)" stroke="#5E4736" stroke-width="2.4" stroke-linejoin="round"/>
+                      <!-- Little ahoge hair tuft that bounces -->
+                      <path class="char-tuft" d="M158 47 C155 34 166 28 174 36 C168 38 164 42 165 48" fill="url(#cHair)" stroke="#5E4736" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+                    </g>
+
+                    <!-- Tiny Surrender Handkerchief (appears playfully after 10+ punches!) -->
+                    <g id="char-surrender-flag" class="char-surrender-flag hidden">
+                      <path d="M238 290 L256 208" stroke="#8C6749" stroke-width="2.6" stroke-linecap="round"/>
+                      <path d="M256 208 C272 204 286 212 294 206 L289 236 C276 240 264 233 251 237 Z" fill="#FFFDF7" stroke="#6E5A47" stroke-width="1.6" stroke-linejoin="round"/>
+                    </g>
+                  </g>
+
+                  <!-- Floating Orbiting Comic Stars (shown when bonked/dizzy) -->
+                  <g id="char-dizzy-stars" class="char-dizzy-stars" aria-hidden="true">
+                    <path d="M78 72 L81 64 L84 72 L92 75 L84 78 L81 86 L78 78 L70 75 Z" fill="#F2CE66" stroke="#7A5F36" stroke-width="1.2"/>
+                    <path d="M238 64 L240 58 L242 64 L248 66 L242 68 L240 74 L238 68 L232 66 Z" fill="#F5B79D" stroke="#7A5643" stroke-width="1.2"/>
+                    <circle cx="160" cy="30" r="4" fill="#F2CE66" stroke="#7A5F36" stroke-width="1.1"/>
+                  </g>
+                </svg>
+              </div>
+              <!-- Dynamic comic impact pops spawn inside here -->
+              <div id="punch-fx-layer" class="punch-fx-layer" aria-hidden="true"></div>
+            </button>
+          </div>
+
+          <p id="punch-hint" class="punch-hint"></p>
+
+          <!-- Counter & Actions -->
+          <div class="punch-footer-bar">
+            <div class="punch-counter-box" aria-live="polite">
+              <span class="punch-counter-label">Playful Bonks</span>
+              <span id="punch-count" class="punch-counter-value">0</span>
+            </div>
+
+            <div class="punch-actions">
+              <button id="btn-punch-reset" class="linen-btn" type="button">Okay, truce (Reset)</button>
+              <button class="linen-btn linen-btn-soft js-return-meadow" type="button">Back to the Meadow</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       FEATURE C — OUR LITTLE PLAYLIST ("this year, 2026" — 34-Track Vinyl Collection)
+       ====================================================================== -->
+  <section id="feature-playlist" class="feature-view feature-playlist hidden" aria-label="Our Little Playlist — this year, 2026">
+    <div class="feature-scroll-wrap">
+      <div class="playlist-tabletop">
+        <header class="playlist-header">
+          <span class="playlist-eyebrow">Our Little Playlist</span>
+          <h1 id="playlist-album-title" class="feature-heading">this year, 2026</h1>
+          <p id="playlist-album-subtitle" class="feature-subheading"></p>
+        </header>
+
+        <div class="playlist-layout">
+          <!-- Left: Vintage Turntable, Illustrated Album Sleeve & Rotating Vinyl -->
+          <div class="turntable-column">
+            <div class="turntable-stage" id="turntable-stage" data-playing="false" data-playable="false">
+              <div class="record-assembly">
+                <!-- Spinning Grooved Vinyl Record -->
+                <div class="vinyl-disc-wrap" aria-hidden="true">
+                  <div class="vinyl-disc" id="vinyl-disc">
+                    <div class="vinyl-grooves"></div>
+                    <div class="vinyl-sheen"></div>
+                    <div class="vinyl-center-label" id="vinyl-center-label">
+                      <span class="vinyl-label-ring"></span>
+                      <span class="vinyl-label-code" id="vinyl-label-code">A·06</span>
+                      <span class="vinyl-spindle"></span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Hand-Painted Illustrated Vinyl Sleeve (updates per selected track) -->
+                <div class="album-sleeve" id="album-sleeve">
+                  <img id="playlist-cover-img" src="assets/objects/album-cover.jpg" alt="Illustrated vinyl sleeve artwork">
+                  <div id="sleeve-wash-tint" class="sleeve-wash-tint" aria-hidden="true"></div>
+                  <div class="sleeve-frame-border" aria-hidden="true"></div>
+                  <div class="sleeve-caption-band" aria-hidden="true">
+                    <span id="sleeve-track-num" class="sleeve-track-num">No. 06</span>
+                    <span id="sleeve-edition-tag" class="sleeve-edition-tag">Featured Pressing</span>
+                  </div>
+                  <div class="sleeve-texture" aria-hidden="true"></div>
+                </div>
+
+                <!-- Delicate Brass Turntable Tonearm -->
+                <div class="tonearm" aria-hidden="true">
+                  <div class="tonearm-pivot"></div>
+                  <div class="tonearm-rod"></div>
+                  <div class="tonearm-head"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Quiet Vintage Record Crate Footer & Quick Jump Shortcuts -->
+            <div class="turntable-caption-row">
+              <div class="turntable-quick-chips">
+                <button id="btn-jump-featured" class="featured-jump-chip" type="button" title="Jump to featured track: Oceans &amp; Engines by NIKI">
+                  <span aria-hidden="true">✦</span>
+                  <span>Featured: Oceans &amp; Engines</span>
+                </button>
+                <button id="btn-jump-local" class="local-jump-chip hidden" type="button" title="Jump to a track playable right here on the vinyl turntable">
+                  <span aria-hidden="true">♪</span>
+                  <span id="local-jump-label">Play locally</span>
+                </button>
+              </div>
+              <a id="playlist-spotify-link" class="spotify-ref-link" href="https://open.spotify.com/playlist/5BRBoO0WiKdsuJjzMwghr0" target="_blank" rel="noopener noreferrer">
+                Spotify list ↗
+              </a>
+            </div>
+          </div>
+
+          <!-- Right: Current Track Info, Local vs YouTube Status, Controls & 34-Track Liner Notes -->
+          <div class="player-console">
+            <div class="now-playing-meta">
+              <div class="track-meta-badges">
+                <span id="track-number-badge" class="track-number-badge">Track 06 of 34 · Side A</span>
+                <span id="track-featured-pill" class="track-featured-pill hidden">Featured</span>
+                <span id="track-availability-badge" class="track-availability-badge is-youtube" role="status" aria-live="polite">
+                  Listen via YouTube
+                </span>
+              </div>
+              <h2 id="track-title" class="track-title"></h2>
+              <p id="track-artist" class="track-artist"></p>
+            </div>
+
+            <!-- Optional Personal Handwritten Note for Each Song (only shown when author adds a note) -->
+            <blockquote id="track-note-card" class="track-note-card hidden">
+              <p id="track-note"></p>
+            </blockquote>
+
+            <!-- Warm YouTube Listening Card (for tracks without local audio files yet) -->
+            <div id="youtube-listen-panel" class="youtube-listen-panel hidden">
+              <p id="youtube-listen-copy" class="youtube-listen-copy">
+                This song doesn’t have a local audio file yet — listen directly on YouTube below.
+              </p>
+              <a id="btn-open-youtube" class="youtube-listen-btn" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer">
+                <svg class="yt-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l11.02-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14z"/>
+                </svg>
+                <span>Listen on YouTube</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+
+            <!-- Graceful Fallback Notice (shown only if a configured local audio file fails to load) -->
+            <div id="audio-status-banner" class="audio-status-banner hidden" role="status" aria-live="polite"></div>
+
+            <!-- Progress Timeline -->
+            <div class="progress-wrap" id="progress-wrap">
+              <span id="time-current" class="time-readout">0:00</span>
+              <input id="audio-progress" class="storybook-slider progress-slider" type="range" min="0" max="100" value="0" step="0.5" aria-label="Track progress">
+              <span id="time-duration" class="time-readout">—:——</span>
+            </div>
+
+            <!-- Transport Controls & Volume -->
+            <div class="player-controls-row">
+              <div class="transport-buttons">
+                <button id="btn-track-prev" class="vinyl-ctrl-btn" type="button" aria-label="Previous song" title="Previous song">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 6h2v12H6V6zm3.5 6l8.5 6V6l-8.5 6z"/></svg>
+                </button>
+                <button id="btn-track-play" class="vinyl-ctrl-btn vinyl-play-btn" type="button" aria-label="Play song" title="Play / Pause">
+                  <svg id="icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+                  <svg id="icon-pause" class="hidden" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h4v14H6V5zm8 0h4v14h-4V5z"/></svg>
+                </button>
+                <button id="btn-track-next" class="vinyl-ctrl-btn" type="button" aria-label="Next song" title="Next song">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 6h2v12h-2V6zM6 18l8.5-6L6 6v12z"/></svg>
+                </button>
+              </div>
+
+              <div class="volume-control">
+                <button id="btn-volume-mute" class="volume-icon-btn" type="button" aria-label="Mute or unmute music" title="Mute">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M11 5L6 9H3v6h3l5 4V5z"/>
+                    <path d="M15.5 8.5a5 5 0 0 1 0 7"/>
+                  </svg>
+                </button>
+                <input id="audio-volume" class="storybook-slider volume-slider" type="range" min="0" max="1" step="0.02" value="0.8" aria-label="Music volume">
+              </div>
+            </div>
+
+            <!-- Liner-Notes 34-Track Collection (Side A: 01–17, Side B: 18–34) -->
+            <div class="tracklist-section">
+              <div class="tracklist-header-bar">
+                <p class="tracklist-heading">Liner Notes · 34 Tracks</p>
+                <div class="side-filter-tabs" role="tablist" aria-label="Browse vinyl sides">
+                  <button type="button" class="side-tab is-active" data-side="all" role="tab" aria-selected="true">All (34)</button>
+                  <button type="button" class="side-tab" data-side="A" role="tab" aria-selected="false">Side A</button>
+                  <button type="button" class="side-tab" data-side="B" role="tab" aria-selected="false">Side B</button>
+                </div>
+              </div>
+              <ol id="playlist-tracklist" class="playlist-tracklist" aria-label="this year, 2026 tracklist"></ol>
+            </div>
+          </div>
+        </div>
+
+        <audio id="playlist-audio" preload="metadata"></audio>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       FEATURE D — YOUR LITTLE DIARY (Physical Open Linen Notebook + localStorage)
+       ====================================================================== -->
+  <section id="feature-diary" class="feature-view feature-diary hidden" aria-label="Your Little Diary">
+    <div class="feature-scroll-wrap">
+      <div class="diary-notebook-spread">
+        <!-- Terracotta Bookmark Ribbon -->
+        <div class="diary-ribbon" aria-hidden="true"></div>
+
+        <!-- Left Notebook Page: Write or Edit Entry -->
+        <div class="diary-page diary-page-left">
+          <header class="diary-page-header">
+            <h1 id="diary-title" class="diary-heading">Your Little Diary</h1>
+            <p id="diary-subtitle" class="diary-subheading"></p>
+          </header>
+
+          <form id="diary-form" class="diary-form" novalidate>
+            <div class="diary-meta-row">
+              <span id="diary-form-mode" class="diary-mode-tag">New Page</span>
+              <time id="diary-today-date" class="diary-date-display"></time>
+            </div>
+
+            <fieldset class="diary-mood-fieldset">
+              <legend class="diary-label">How does today feel?</legend>
+              <div id="diary-mood-selector" class="diary-mood-selector"></div>
+            </fieldset>
+
+            <div class="diary-field">
+              <label for="diary-entry-title" class="diary-label">A little title (optional)</label>
+              <input id="diary-entry-title" class="diary-input" type="text" maxlength="90" placeholder="Quiet morning thoughts...">
+            </div>
+
+            <div class="diary-field diary-field-grow">
+              <label for="diary-entry-body" class="diary-label">Your words</label>
+              <textarea id="diary-entry-body" class="diary-textarea" rows="7" placeholder="Write anything you would like to keep here..." required></textarea>
+            </div>
+
+            <p id="diary-form-feedback" class="diary-feedback hidden" role="status" aria-live="polite"></p>
+
+            <div class="diary-form-actions">
+              <button id="btn-diary-save" class="linen-btn linen-btn-primary" type="submit">Save Page</button>
+              <button id="btn-diary-cancel-edit" class="linen-btn hidden" type="button">Cancel Edit</button>
+            </div>
+          </form>
+
+          <p id="diary-privacy-note" class="diary-privacy-note"></p>
+        </div>
+
+        <!-- Center Binding Gutter -->
+        <div class="diary-spine-gutter" aria-hidden="true"></div>
+
+        <!-- Right Notebook Page: Saved Entries Archive & Reader -->
+        <div class="diary-page diary-page-right">
+          <div class="diary-archive-header">
+            <h2 class="diary-section-title">Past Pages</h2>
+            <span id="diary-entry-count" class="diary-entry-count">0 pages</span>
+          </div>
+
+          <div id="diary-entries-list" class="diary-entries-list" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Editable Playlist & Personal Content load first, followed by main interactive engine -->
+  <script src="data/playlist.js"></script>
+  <script src="data/content.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

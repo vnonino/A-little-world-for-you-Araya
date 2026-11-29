@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 340" fill="none">
+  <defs>
+    <radialGradient id="skinFill" cx="42%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#FCE7D5"/>
+      <stop offset="70%" stop-color="#F5D3B8"/>
+      <stop offset="100%" stop-color="#E8BE9E"/>
+    </radialGradient>
+    <linearGradient id="hairFill" x1="0.2" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#A67E5C"/>
+      <stop offset="55%" stop-color="#896346"/>
+      <stop offset="100%" stop-color="#6F4E37"/>
+    </linearGradient>
+    <linearGradient id="shirtFill" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#DCE8F1"/>
+      <stop offset="60%" stop-color="#C3D7E6"/>
+      <stop offset="100%" stop-color="#AEC7DA"/>
+    </linearGradient>
+  </defs>
+  <!-- Shoulders & pale blue striped linen shirt (matching Chapter 2) -->
+  <path d="M62 325 C64 268 98 242 160 242 C222 242 256 268 258 325 Z" fill="url(#shirtFill)" stroke="#5E4736" stroke-width="2.4" stroke-linejoin="round"/>
+  <path d="M98 254 L94 323 M122 246 L120 323 M146 244 L146 323 M174 244 L174 323 M198 246 L200 323 M222 254 L226 323" stroke="#99B5CC" stroke-width="1.5" opacity="0.65"/>
+  <!-- Shirt collar -->
+  <path d="M132 238 L160 264 L188 238" fill="#EFF5F9" stroke="#5E4736" stroke-width="2.1" stroke-linejoin="round"/>
+  <!-- Neck -->
+  <path d="M141 215 L141 245 C148 253 172 253 179 245 L179 215 Z" fill="#ECC5A7" stroke="#5E4736" stroke-width="2.1"/>
+  <!-- Ears -->
+  <ellipse cx="86" cy="156" rx="13" ry="18" fill="#F3CFB3" stroke="#5E4736" stroke-width="2.2"/>
+  <ellipse cx="234" cy="156" rx="13" ry="18" fill="#F3CFB3" stroke="#5E4736" stroke-width="2.2"/>
+  <!-- Face -->
+  <path d="M88 144 C88 94 118 70 160 70 C202 70 232 94 232 144 C232 198 202 230 160 230 C118 230 88 198 88 144 Z" fill="url(#skinFill)" stroke="#5E4736" stroke-width="2.4"/>
+  <!-- Soft warm rosy cheeks -->
+  <ellipse cx="114" cy="172" rx="16" ry="9.5" fill="#E89A8E" opacity="0.42"/>
+  <ellipse cx="206" cy="172" rx="16" ry="9.5" fill="#E89A8E" opacity="0.42"/>
+  <!-- Warm chestnut tousled hair -->
+  <path d="M84 148 C76 112 90 66 126 52 C142 45 170 43 196 52 C228 63 244 104 236 148 C231 124 224 106 210 98 C206 112 194 119 184 122 C188 108 182 96 168 92 C164 110 148 122 132 126 C138 112 136 100 124 96 C108 106 94 124 84 148 Z" fill="url(#hairFill)" stroke="#5E4736" stroke-width="2.4" stroke-linejoin="round"/>
+  <!-- Eyes & sheepish warm smile -->
+  <path d="M116 135 C124 130 134 130 140 134" stroke="#5E4736" stroke-width="2.3" stroke-linecap="round"/>
+  <path d="M180 134 C186 130 196 130 204 135" stroke="#5E4736" stroke-width="2.3" stroke-linecap="round"/>
+  <circle cx="129" cy="153" r="6.2" fill="#4D3A2D"/>
+  <circle cx="127" cy="151" r="2.1" fill="#FFFDF8"/>
+  <circle cx="191" cy="153" r="6.2" fill="#4D3A2D"/>
+  <circle cx="189" cy="151" r="2.1" fill="#FFFDF8"/>
+  <path d="M158 164 C156 170 160 173 164 171" stroke="#8C674E" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="M144 191 C153 200 169 200 178 190" stroke="#5E4736" stroke-width="2.4" stroke-linecap="round"/>
+</svg>
